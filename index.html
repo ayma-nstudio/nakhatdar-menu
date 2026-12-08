@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نكهة دار</title>
+<style>
+:root{--c:#c0392b;--bg:#faf6f1;--ink:#2b2420;--mut:#8a7f77}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:90px}
+.demo{background:#fff3cd;color:#664d03;text-align:center;font-size:13.5px;font-weight:700;padding:9px 12px;border-bottom:1px solid #f0d98a}
+.pv{white-space:pre-wrap;background:#e7ffdb;border-radius:12px;padding:12px;font-size:14px;line-height:1.7;margin-top:10px;direction:rtl;text-align:right}
+.hint{font-size:12.5px;color:#8a7f77;margin-top:8px;line-height:1.7}
+header{background:var(--c);color:#fff;padding:28px 18px 22px;text-align:center}
+.logo{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px}
+h1{font-size:24px}.sub{opacity:.9;font-size:14px;margin-top:4px}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;z-index:5;border-bottom:1px solid #eadfd3}
+nav button{flex:none;border:1px solid #d9cbbb;background:#fff;border-radius:20px;padding:8px 16px;font:inherit;font-size:14px;color:var(--ink)}
+nav button.on{background:var(--c);color:#fff;border-color:var(--c)}
+section{padding:14px 12px 0}h2{font-size:17px;margin:6px 4px 10px}
+.item{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:0 1px 3px #0001}
+.emo{font-size:38px;width:62px;height:62px;border-radius:12px;background:#f6ebe0;display:flex;align-items:center;justify-content:center;flex:none}
+.info{flex:1;min-width:0}.nm{font-weight:700;font-size:15px}.ds{font-size:12.5px;color:var(--mut);margin-top:2px}.pr{color:var(--c);font-weight:700;margin-top:4px;font-size:14px}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl button{width:34px;height:34px;border-radius:50%;border:none;background:var(--c);color:#fff;font-size:20px}
+.ctl button.m{background:#eadfd3;color:var(--ink)}.q{min-width:16px;text-align:center;font-weight:700}
+.bar{position:fixed;bottom:0;left:0;right:0;padding:10px 12px;background:var(--bg);border-top:1px solid #eadfd3;display:none}
+.bar button{width:100%;border:none;background:#25d366;color:#fff;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:700}
+.bar a{display:block;text-align:center;text-decoration:none;background:#25d366;color:#fff;border-radius:14px;padding:15px;font-size:16px;font-weight:700}
+.box{margin:14px 12px;background:#fff;border-radius:14px;padding:14px;display:none}
+.box.on{display:block}.box input,.box select{width:100%;padding:11px;border:1px solid #d9cbbb;border-radius:10px;font:inherit;margin-top:8px;background:#fff}
+.note{margin:18px 12px;font-size:12px;color:var(--mut);text-align:center;line-height:1.7}
+</style></head><body>
+<div class="demo">نسخة تجريبية للعرض — الأسعار تقديرية</div>
+<header><div class="logo">🍛</div><h1 id="rn"></h1><div class="sub" id="rs"></div></header>
+<nav id="nav"></nav><div id="list"></div>
+<div class="box" id="chk"><b>بيانات الطلب</b>
+<input id="nm" placeholder="الاسم">
+<select id="ty"><option>استلام من المطعم</option><option>توصيل</option></select>
+<input id="ad" placeholder="العنوان / أقرب معلم (للتوصيل)">
+</div>
+<div class="note" id="foot"></div>
+<div class="box" id="pvbox" style="display:none"><b>معاينة رسالة الطلب (للتجربة فقط، لم يُرسل شيء)</b><div class="pv" id="pv"></div><div class="hint">في النسخة الفعلية، الطلب يصل مباشرة إلى واتساب المطعم بهذا الشكل المرتب.</div></div>
+<div class="bar" id="bar"><button id="go" type="button"></button><div class="hint" style="text-align:center">هذا زر تجريبي: يعرض لكم شكل الطلب فقط ولا يرسل لأحد.</div></div>
+<script>
+// ====== عدّل هنا فقط لكل مطعم ======
+const CFG={name:"نكهة دار",sub:"سفرة بيتية طازجة · حسب الطلب | جولة المسبح، تعز",color:"#2f7d5b",cur:"ريال",foot:"نموذج تجريبي أعددناه لكم من منشوراتكم. الأصناف من منشوراتكم، والأسعار تقديرية للتوضيح وتتحدث بأسعاركم الحقيقية. الكميات المتاحة يحدثها المطعم كل يوم."};
+const CATS=[{"t": "السفرة البيتية", "i": [["🍛", "زربيان", "زربيان على أصوله، مضغوط، وجبة حسب الطلب", 5500], ["🍗", "دجاج مشوي متبّل", "دجاج مشوي متبّل صح", 4500], ["🥘", "بنت الصحن", "بنت الصحن الأصلي، طراوة وطعم", 3500]]}, {"t": "حلويات", "i": [["🍰", "حلا", "عدة أنواع لكل الأذواق", 2000]]}];
+const $=s=>document.querySelector(s);let cart={};
+document.documentElement.style.setProperty('--c',CFG.color);
+$('#rn').textContent=CFG.name;$('#rs').textContent=CFG.sub;$('#foot').textContent=CFG.foot;
+document.title=CFG.name;
+const nav=$('#nav'),list=$('#list');let id=0;const items={};
+CATS.forEach((c,ci)=>{const b=document.createElement('button');b.textContent=c.t;b.onclick=()=>{document.getElementById('c'+ci).scrollIntoView({behavior:'smooth',block:'start'});};nav.append(b);
+ const s=document.createElement('section');s.id='c'+ci;s.style.scrollMarginTop='60px';s.innerHTML='<h2>'+c.t+'</h2>';
+ c.i.forEach(x=>{const k=++id;items[k]={n:x[1],p:x[3]};const d=document.createElement('div');d.className='item';
+ d.innerHTML='<div class="emo">'+x[0]+'</div><div class="info"><div class="nm">'+x[1]+'</div><div class="ds">'+x[2]+'</div><div class="pr">'+x[3].toLocaleString('en')+' '+CFG.cur+'</div></div><div class="ctl"><button class="m" data-k="'+k+'" data-d="-1">−</button><span class="q" id="q'+k+'">0</span><button data-k="'+k+'" data-d="1">+</button></div>';
+ s.append(d)});list.append(s)});
+list.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+ +b.dataset.d);$('#q'+k).textContent=cart[k];upd()};
+function upd(){let n=0,t=0;for(const k in cart){n+=cart[k];t+=cart[k]*items[k].p}
+ $('#bar').style.display=n?'block':'none';$('#chk').classList.toggle('on',n>0);
+ $('#go').textContent='معاينة الطلب (تجريبي) · '+t.toLocaleString('en')+' '+CFG.cur+' ('+n+')'}
+function msg(){let t=0,l=[];for(const k in cart)if(cart[k]){t+=cart[k]*items[k].p;l.push('• '+items[k].n+' × '+cart[k]+' = '+(cart[k]*items[k].p).toLocaleString('en'))}
+ return 'طلب جديد من المنيو 🧾\n'+l.join('\n')+'\n\nالمجموع: '+t.toLocaleString('en')+' '+CFG.cur+''+'\nالاسم: '+($('#nm').value||'-')+'\nالنوع: '+$('#ty').value+'\nالعنوان: '+($('#ad').value||'-')}
+function showPv(){$('#pv').textContent=msg();$('#pvbox').style.display='block';$('#pvbox').scrollIntoView({behavior:'smooth',block:'center'})}
+$('#go').addEventListener('click',showPv);
+['#nm','#ty','#ad'].forEach(q=>$(q).addEventListener('input',()=>{if($('#pvbox').style.display==='block')$('#pv').textContent=msg()}));
+</script></body></html>
